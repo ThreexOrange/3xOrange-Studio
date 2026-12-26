@@ -1,0 +1,9 @@
+# Local market data, journals and private strategy packs never leave this machine.
+/data/
+/private/*
+!/private/README.md
+node_modules/
+*.log
+/desktop/build/
+/desktop/webview2/
+/*.exe

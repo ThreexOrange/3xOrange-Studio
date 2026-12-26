@@ -1,0 +1,5 @@
+.watch-table td{padding-block:3px}.watch-table .symbol small{max-width:92px}.card-slot .watch-search{flex:0 1 92px;min-width:44px;min-height:22px;padding:0 6px}
+@container module (max-width:430px){.watch-table :is(th,td):nth-child(6){display:none}}
+@container module (max-width:360px){.watch-table :is(th,td):nth-child(5){display:none}}
+@container module (max-width:300px){.watch-table :is(th,td):nth-child(2){display:none}}
+@container module (max-width:250px){.watch-table :is(th,td):nth-child(3){display:none}}

@@ -1,0 +1,12 @@
+.code-fill{display:flex;flex-direction:column;height:100%;min-height:0}
+.code{--digits:2;flex:1;min-height:0;display:flex;overflow:hidden;font:12.5px/19px Consolas,'Cascadia Mono',Menlo,monospace;background:var(--sunk)}
+.code-gutter{flex:none;width:calc(var(--digits)*1ch + 22px);padding:8px 10px 60px 0;text-align:right;color:var(--ink3);user-select:none}.code-gutter span{display:block}.code-gutter .is-wrong{color:var(--down);font-weight:700;box-shadow:inset 3px 0 var(--down)}
+.code-page{position:relative;flex:1;min-width:0;overflow:hidden;border-left:1px solid var(--line)}
+.code-copy,.code-text{margin:0;padding:8px 10px;font:inherit;tab-size:2;white-space:pre;letter-spacing:0}
+.code-copy{position:absolute;top:0;left:0;min-width:100%;box-sizing:border-box;pointer-events:none;color:var(--ink)}
+.code-text{position:absolute;inset:0;width:100%;height:100%;box-sizing:border-box;border:0;border-radius:0;outline:0;resize:none;overflow:auto;background:none;color:transparent;caret-color:var(--ink)}.code-text::selection{background:color-mix(in srgb,var(--accent) 30%,transparent);color:transparent}.code-text:focus{box-shadow:none}
+.c-note{color:var(--ink3)}.c-text{color:var(--up)}.c-number{color:var(--viz-1)}.c-word{color:var(--accent)}.c-known{color:var(--viz-7)}
+.code-says{flex:none;max-height:40%;overflow:auto;padding:6px 10px;border-top:1px solid var(--line);font-size:12px;color:var(--ink2)}.code-says.bad,.code-says.bad .link{color:var(--down)}.code-says .link{text-align:left}.code-says pre{margin:4px 0 0;font:11.5px/17px Consolas,monospace;white-space:pre-wrap}.code-says summary{cursor:pointer;margin-top:2px}
+.code-dot{flex:none;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.manual{display:grid;gap:14px}.manual h3{margin:0 0 4px;font-size:13px}.manual table{width:100%;border-collapse:collapse;font-size:12.5px}.manual td{padding:4px 8px 4px 0;vertical-align:top;border-top:1px solid var(--line)}.manual td:first-child{width:47%}.manual code{font:12px/1.5 Consolas,monospace;word-break:break-word}.manual button{all:unset;cursor:pointer;color:var(--accent)}.manual button:hover{text-decoration:underline}.manual button:focus-visible{outline:2px solid var(--accent)}
+@container card (max-width:440px){.code-says{font-size:11.5px}.pick .tag{display:none}}

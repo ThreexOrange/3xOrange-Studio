@@ -1,0 +1,2 @@
+.chart-info{display:flex;align-items:center;gap:9px;min-width:0;overflow:hidden}.chart-info>*{flex:none}.chart-info>b{color:var(--ink)}
+.chart-name{max-width:120px;overflow:hidden;text-overflow:ellipsis}.ohlc{display:inline-flex;gap:3px}.ohlc small{color:var(--ink3)}.ohlc b{font-weight:500}

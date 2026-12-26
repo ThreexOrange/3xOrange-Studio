@@ -1,0 +1,6 @@
+.strategy-table td{padding:4px 6px}.strategy-table td:first-child,.strategy-table th:first-child{padding-left:8px}.strategy-table td:last-child{width:26px;padding:0 4px 0 0}.strategy-go{display:flex;justify-content:flex-end}
+.strategy-name{display:flex;align-items:center;gap:7px;min-width:0}.strategy-name .icon-btn{color:var(--line2)}.strategy-name .icon-btn.is-on{color:var(--accent)}.strategy-table tr:hover .strategy-name .icon-btn:not(.is-on){color:var(--ink3)}
+.strategy-today{display:inline-flex;align-items:center;gap:2px;margin-right:5px;color:var(--accent)}.strategy-rest{padding:8px 10px}
+.strategy-table .more{display:none}@container module (min-width:660px){.strategy-table .more{display:table-cell}.strategy-table th.more:nth-last-child(2),.strategy-table td.more:nth-last-child(2){width:172px;padding-left:18px}}
+@container module (max-width:290px){.strategy-table td:nth-child(4),.strategy-table th:nth-child(4){display:none}}
+@container module (max-width:420px){.strategy-edit{display:none}}

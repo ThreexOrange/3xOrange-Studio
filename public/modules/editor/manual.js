@@ -1,0 +1,14 @@
+import { h, modal } from '/app/ui.js';
+
+export const MANUAL = [
+  ['开头', [["indicator('名称')", '写指标：只画图和提示'], ["strategy('名称', { idea: '想回答的问题' })", '写策略：另外有进出场，能回放对错、出报告、比较版本。两个里选一个，写在最前面'], ["input.number('len', '长度', 20, { min: 2, max: 200, step: 1 })", '可以调的数字，第一个字段是代号，只用字母和数字。指标在图上点齿轮改；策略在“规则”里改，存成新版本，由盲测比较'], ["input.choice('mode', '方式', ['甲', '乙'])", '几个选一个，得到的是选中的文字'], ["input.switch('zones', '显示区域')", '开关，只影响图上画什么；策略的回放和报告一律按默认值算']]],
+  ['行情', [['open、high、low、close、volume、time', '从最早到最近的每一根。close[i] 是第 i 根，close[i - 1] 是上一根'], ['hl2、hlc3、ohlc4', '几种平均价'], ['count、last', '一共多少根；最后一根是第几根'], ['confirmed[i]', '这一根走完了没有。周线、月线的最后一根可能还没走完'], ['each(i => { … })', '从第 0 根到最后一根逐根处理'], ['na、isna(x)、nz(x, 0)', '没有数值；是不是没有数值；没有时换成别的']]],
+  ['指标', [['ta.sma、ta.ema、ta.rma、ta.wma(close, 20)', '均线。算法和 TradingView 一致'], ['ta.atr(14)、ta.tr()', '真实波幅'], ['ta.stdev、ta.sum、ta.highest、ta.lowest(close, 20)', '最近若干根的标准差、合计、最高、最低，含当根'], ['ta.rsi(close, 14)、ta.change(close, 1)', '强弱指标；和几根之前的差'], ['ta.crossover(a, b)、ta.crossunder(a, b)、ta.cross(a, b)', '上穿、下穿、任一方向穿过，逐根的真假'], ['ta.pivothigh(high, 4, 4)、ta.pivotlow(low, 4, 4)', '左右各若干根确认的高低点。数值写在确认的那一根上，不是高点本身那一根']]],
+  ['进出场（只有策略能用）', [["long(i, { stop: 止损价, target: 止盈价, text: '原因' })", '第 i 根收盘后决定做多，下一根开盘成交。stop、target 都可以不写'], ["long(i, { stop: 止损价, rr: 1.5 })", '止盈放在“风险的 1.5 倍”处，按实际开盘价算'], ['short(i, { … })', '做空，写法一样'], ["flat(i, '原因')", '只平仓']]],
+  ['画图', [["plot(ma, '均线', { color: '#2962ff', width: 1 })", "一条线。pane: true 放到单独一栏；style 可以是 'line'、'cross'、'columns'"], ["fill(plot1, plot2, '#2962ff14')", '两条线之间填色，颜色最后两位是透明度'], ["mark(i, '买', { side: 'below', color: '#128c52' })", "K 线上下的标记。shape: 'circle' 是小圆点"], ["label(last, 价格, '压力区', { side: 'right', color: '#ce3737' })", "气泡。side: 'right' 放在这根 K 线右边，'above'、'below' 在上下。tip 是鼠标停上去的说明"], ["box(i1, 上沿, i2, 下沿, { color: '#ce37371a' })", '一块区域'], ["line(i1, 价格1, i2, 价格2, { style: 'dashed' })", "线段。'solid'、'dashed'、'dotted'"], ["panel('标题', '说明', [['做多', '等待突破', '#128c52']])", '右上角的小表格'], ["alert(i, '接近触发')", '回放走到这一根时提示'], ['price(x)', '把价格写成合适的小数位']]],
+  ['检查', [["log('看看', x)", '输出显示在编辑器下方']]],
+  ['从 Pine 改写', [['ta.*、hl2、plot、crossover', '名字和算法都一样'], ['close[1]', '改成 close[i - 1]，放在 each(i => …) 里'], ['var x = 0', '写成 let x = 0，放在 each 外面'], ['barstate.isconfirmed、barstate.islast', 'confirmed[i]、i === last'], ['strategy.entry', 'long 或 short'], ['input.int、input.float', 'input.number']]]
+];
+export function manual(insert) {
+  void modal('函数说明', close => h('div.manual', h('p.note', '代码用 JavaScript 写，每只股票从头到尾运行一次。点左边的写法会插到光标处。'), MANUAL.map(([title, rows]) => h('section', h('h3', title), h('table', rows.map(([code, note]) => h('tr', h('td', h('code', /[(]/.test(code) && !code.includes('、') ? h('button', { type: 'button', onclick: () => { close(null); insert(code); } }, code) : code)), h('td', note))))))), { wide: true });
+}
