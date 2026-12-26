@@ -205,6 +205,12 @@ node desktop/build.mjs
 
 这是研究工具，不是投资建议。
 
+## 许可证
+
+[MIT](LICENSE)：可以自由使用、修改和分发，也可以商用，只要保留版权声明。
+
+`public/vendor/` 里的两个库不属于这个许可证，各按自己的来：Lightweight Charts 是 [Apache 2.0](public/vendor/LICENSE-lightweight-charts.txt)，要保留图表上的 TradingView 标志；technicalindicators 是 [MIT](public/vendor/LICENSE-technicalindicators.txt)。
+
 ---
 
-**English.** 3xOrange Studio is a modular workbench for quantitative research. Write your own indicators and strategies in the built-in editor, in a small JavaScript dialect modelled on Pine; the code stays on your computer. Replay a strategy bar by bar on the chart and see what it said at the time: triggers, hits, false alarms, misses, and the places where an older version would have been wrong. A live test report follows the replay date and exports to a single HTML file. Every card is one module that can be dragged, resized or opened on a page of its own; layouts are saved by name; research outlines can be written in the app or imported from mind-map files. It runs on your own machine: a single `3xOrange Studio.exe` on Windows (build it with `node desktop/build.mjs`), or `npm start` with Node.js 22+ and no other dependencies elsewhere. It opens on a simulated market and imports folders of CSV or JSON price files. Signals fill at the next open, the last part of the data can be sealed until you open it with a written reason, and every test is recorded. The interface is in Chinese. Not investment advice.
+**English.** 3xOrange Studio is a modular workbench for quantitative research. Write your own indicators and strategies in the built-in editor, in a small JavaScript dialect modelled on Pine; the code stays on your computer. Replay a strategy bar by bar on the chart and see what it said at the time: triggers, hits, false alarms, misses, and the places where an older version would have been wrong. A live test report follows the replay date and exports to a single HTML file. Every card is one module that can be dragged, resized or opened on a page of its own; layouts are saved by name; research outlines can be written in the app or imported from mind-map files. It runs on your own machine: a single `3xOrange Studio.exe` on Windows (build it with `node desktop/build.mjs`), or `npm start` with Node.js 22+ and no other dependencies elsewhere. It opens on a simulated market and imports folders of CSV or JSON price files. Signals fill at the next open, the last part of the data can be sealed until you open it with a written reason, and every test is recorded. The interface is in Chinese. Not investment advice. Released under the MIT License; the libraries in `public/vendor/` keep their own licences.

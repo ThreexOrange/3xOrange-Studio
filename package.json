@@ -2,6 +2,7 @@
   "name": "3xorange-studio",
   "version": "0.1.0",
   "description": "Modular, visual workbench for quantitative research.",
+  "license": "MIT",
   "type": "module",
   "private": true,
   "engines": { "node": ">=22" },
